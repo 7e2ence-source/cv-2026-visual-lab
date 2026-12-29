@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV-2026 | 图像算法工程师高频面试可视化站</title>
+  <meta name="description" content="面向2026年底图像/视觉算法工程师面试的高频题可视化学习站：简约高级风格，按出现频率排序，含可拖动交互动图、小白直觉讲解与手撕代码。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 顶部极简导航 -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2"/>
+            <rect x="13" y="13" width="8" height="8" rx="2" stroke="#4f46e5" stroke-width="2"/>
+            <path d="M11 7H17V13" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">CV-2026 Visual Lab</span>
+          <span class="brand-sub">图像算法工程师高频面试可视化站</span>
+        </div>
+      </div>
+
+      <nav class="nav-switcher" role="tablist" aria-label="主视图切换">
+        <button class="nav-switch-btn active" data-view="interview">高频面试题 (12)</button>
+        <button class="nav-switch-btn" data-view="project">30天实战项目</button>
+      </nav>
+
+      <div class="topbar-stats">
+        <div class="progress-pill" title="已掌握题目进度（保存在本地浏览器）">
+          <span class="progress-dot"></span>
+          <span>已掌握：<strong id="masteredCount">0</strong> / <span id="totalUnlocked">12</span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 视图 1：高频面试题 -->
+  <div id="viewInterview">
+    <!-- Hero 区域 -->
+    <section class="hero container">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        <span>2026 年底面试风向 · 按出现频率从高到低排序</span>
+      </div>
+      <h1>
+        把<span class="accent-text">图像算法面试题</span>变成可拖动、看得见的直觉
+      </h1>
+      <p class="hero-desc">
+        告别死记硬背八股文。每道高频题均配有<strong>小白直觉拆解</strong>、<strong>可交互动态图解</strong>、<strong>2026 大厂追问</strong>与<strong>手撕代码模板</strong>。
+      </p>
+
+      <div class="hero-metrics">
+        <div class="metric-card">
+          <div class="metric-value">Top 12</div>
+          <div class="metric-label">2026 调研高频考点排序</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">交互动图</div>
+          <div class="metric-label">拖动滑块或方框，实时看结果变化</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">12 题全解锁</div>
+          <div class="metric-label">12 个原创交互动图 · 覆盖 2026 核心考点</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 筛选与搜索栏 -->
+    <section class="controls-bar container" id="roadmap">
+      <div class="tier-tabs" role="tablist" aria-label="按面试频率筛选">
+        <button class="tier-tab active" data-tier="all">全部 (12)</button>
+        <button class="tier-tab" data-tier="tier1">Tier 1 · 必考基石 (4)</button>
+        <button class="tier-tab" data-tier="tier2">Tier 2 · 2026 多模态/生成 (4)</button>
+        <button class="tier-tab" data-tier="tier3">Tier 3 · 工程量化与系统 (4)</button>
+      </div>
+      <div class="search-box">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+          <path d="M20 20L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="搜索题目（如 IoU、NMS、卷积、ViT…）" />
+      </div>
+    </section>
+
+    <!-- 快速目录索引 -->
+    <section class="index-strip container" id="quickIndex" aria-label="题目快速导航"></section>
+
+    <!-- 主内容区：高频题目列表 -->
+    <main class="container questions-container" id="questionsContainer"></main>
+  </div>
+
+  <!-- 视图 2：30 天实战项目（SmartVision） -->
+  <div id="viewProject" class="hidden">
+    <main class="container project-container" id="projectContainer"></main>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="footer container">
+    <div class="footer-inner">
+      <p>CV-2026 Visual Lab · 零基础 30 天图像算法工程师通关计划（完整 12 题版）</p>
+      <p class="footer-tip">支持直接双击本地打开，也可推送 GitHub 后在 Pages 选择 <code>/docs</code> 一键上线。</p>
+    </div>
+  </footer>
+
+  <!-- 使用常规脚本加载，确保双击 index.html 与 GitHub Pages 均可 100% 正常运行 -->
+  <script defer src="./data/questions.js"></script>
+  <script defer src="./data/project.js"></script>
+  <script defer src="./demos/demos-m1.js"></script>
+  <script defer src="./demos/demos-m2a.js"></script>
+  <script defer src="./demos/demos-m2b.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>
